@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHATBOT</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        #container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        #chat-icon {
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        #chat-window {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        #chat-header {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+        #chat-body {
+            flex-grow: 1;
+            padding: 10px;
+            overflow-y: auto; /* Enable scrolling */
+        }
+        .chat-message {
+            margin-bottom: 10px;
+        }
+        #chat-input-area {
+            display: flex;
+        }
+        #chat-input {
+            flex-grow: 1;
+            padding: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="chat-icon" onclick="togglechat()">💬</div>
+        <div id="chat-window">
+            <div id="chat-header">💭 Ask Anything.....</div>
+            <div id="chat-body" class="chat-scroll"></div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type your question...">
+                <button onclick="sendchat()">▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!--chatbot javascript-->
+    <script>
+        function togglechat(){
+            const chatwindow=document.getElementById("chat-window");
+            chatwindow.style.display=chatwindow.style.display === "flex" ? "none":"flex";
+        }
+        function sendchat(){
+            const input=document.getElementById("chat-input");
+            const  chatbody=document.getElementById("chat-body");
+            const usermessage=input.value.trim();
+
+            if(usermessage === "") return;
+
+            //Append user message
+            chatbody.innerHTML +=`<div class="chat-message"><STRONG>You</STRONG>${usermessage}</div>`;
+            input.value="";
+            chatbody.scrollTop=chatbody.scrollHeight;
+        
+        //simulate typind delay
+        setTimeout(()=>{
+            const reply=getBotReply(usermessage);
+            chatbody.innerHTML +=`<div class="chat-message"><STRONG>BOT:</STRONG>${reply}</div>`;
+            chatbody.scrollTop=chatbody.scrollHeight;
+        },400);}
+
+        function getBotReply(msg) {
+            // Here you can implement your logic to generate a bot reply
+            // For now, we will just return a static response
+            msg=msg.toLowerCase();
+            if (msg.includes("hello") || msg.includes("hi")) {
+                return "Hello! How can I assist you today?";
+            } else if (msg.includes("help")) {
+                return "Sure! What do you need help with?";
+            } else if (msg.includes("bye")) {
+                return "Goodbye! Have a great day!";
+            }
+            return "This is a static response from the bot.";
+        }
+    </script>
+</body>
+</html>
